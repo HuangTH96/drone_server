@@ -69,4 +69,6 @@ pytest -v tests
 cd sim_uav && python3 -m unittest discover -s tests -t .
 ```
 
-外部配套机载端（Jetson Orin NX · ROS 1 Noetic · PX4 v1.14.3 SITL）维护在独立仓库 [drone_ws](https://github.com/the-ninth-moon/drone_ws)，与本仓共享完全相同的 `contract.py`，并已通过 249 条 L1 向量与 `--profile real` 12/12 黑盒验收。
+外部配套机载端维护在独立仓库 [drone_ws](https://github.com/the-ninth-moon/drone_ws) 的两个分支，均与本仓共享完全相同的 `contract.py`（SHA-256 字节级一致）并完成 v2.1 升级验证：
+- **`master`（tag `v2.1-ros1`）**：Jetson Orin NX · ROS 1 Noetic · PX4 v1.14.3 SITL / 实机；
+- **`ros2-humble`（tag `v2.1-ros2`）**：ROS 2 Humble · PX4（含 VINS-Fusion / YOPO 自主飞行栈）。
