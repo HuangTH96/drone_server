@@ -41,7 +41,7 @@ class DroneRecord:
     address: Address
     agent_session_id: str
     hello: dict[str, Any]
-    last_seen_at: float
+    last_seen_at: float                         # control.receive_agent 受到一条报文就会刷新该参数，用于记录和飞机最新一次通话时间
 
     latest_window_id: str | None = None
     latest_window_at: float | None = None

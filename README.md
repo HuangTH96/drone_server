@@ -41,7 +41,7 @@ python3 sim_uav/tools/conformance.py --agent <AGENT_IP>:8090 --drone-id px4-dron
 drone_server/
 ├── hub/                              地面控制 Hub（Python 3.9+，FastAPI）
 │   ├── contract.py        829 行     协议合同：编解码 + wire/schema/semantics 三层校验
-│   ├── control.py         432 行     授权、租约、请求生命周期、快照（不碰 socket、不 import asyncio）
+│   ├── control.py         432 行     授权、租约、请求生命周期、快照
 │   ├── models.py           96 行     PendingRequest、DroneRecord 数据结构
 │   ├── registry.py         59 行     飞机注册表：hello 登记、重启/身份冲突判定、3 s 离线
 │   ├── runtime.py         129 行     asyncio UDP 适配：收发数据报，心跳 1 s、重传检查 25 ms
@@ -102,3 +102,5 @@ cd sim_uav && python3 -m unittest discover -s tests -t .
 外部配套机载端维护在独立仓库 [drone_ws](https://github.com/the-ninth-moon/drone_ws) 的两个分支，均与本仓共享完全相同的 `contract.py`（SHA-256 字节级一致）并完成 v2.1 升级验证：
 - **`master`（tag `v2.1-ros1`）**：Jetson Orin NX · ROS 1 Noetic · PX4 v1.14.3 SITL / 实机；
 - **`ros2-humble`（tag `v2.1-ros2`）**：ROS 2 Humble · PX4（含 VINS-Fusion / YOPO 自主飞行栈）。
+
+## 设计逻辑
